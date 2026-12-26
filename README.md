@@ -51,6 +51,30 @@ Detach with `Ctrl-P Ctrl-Q`.
 
 Point your 3.3.5a client's `realmlist.wtf` at the host running the server. The auth server listens on port `3724` and the world server on `8085`.
 
+## Playerbot fork and modules
+
+[mod-playerbots](https://github.com/mod-playerbots/mod-playerbots) needs its own core fork. Point `.env` at it, fetch, then clone the modules before building:
+
+```sh
+# .env
+AC_REPO=https://github.com/mod-playerbots/azerothcore-wotlk.git
+AC_BRANCH=Playerbot
+```
+
+```sh
+./azeroth fetch
+cd data/src/modules   # or $AZEROTH_VOL/src/modules
+git clone https://github.com/mod-playerbots/mod-playerbots.git
+git clone https://github.com/NathanHandley/mod-ah-bot-plus.git      # optional: auction house bot
+git clone https://github.com/DustinHendrickson/mod-ollama-chat.git  # optional: LLM bot chat
+```
+
+The server creates the `acore_playerbots` database on first start. Switching an existing volume from upstream AzerothCore is untested; start with an empty `mysql/`.
+
+**Module settings:** copy a module's `conf/*.conf.dist` to `$AZEROTH_VOL/etc/modules/*.conf` and edit it there. The server links those files to where `worldserver` reads them.
+
+**Local Ollama:** the container reaches the host's port `11434` as its own. Set `OllamaChat.Url = http://127.0.0.1:11434/api/generate` (not `localhost`, which resolves to IPv6 first).
+
 ## Commands
 
 Run `./azeroth help` for the full reference.
@@ -105,7 +129,7 @@ Server settings are in `$AZEROTH_VOL/etc/*.conf`. Defaults are copied there on f
 
 ## Operations
 
-**Modules:** place them in `$AZEROTH_VOL/src/modules/` and run `./azeroth build`.
+**Modules:** place them in `$AZEROTH_VOL/src/modules/` and run `./azeroth build`. `fetch` and `update` do not update modules; `git pull` each one.
 
 **Client data updates:** `fetch` sends a HEAD request to the release URL and compares its size/ETag with `client/.source`; when upstream publishes a new release it re-downloads automatically. Delete `client/.source` to force a fresh download.
 
@@ -114,4 +138,6 @@ Server settings are in `$AZEROTH_VOL/etc/*.conf`. Defaults are copied there on f
 **Remote players:** the realm address defaults to `127.0.0.1`. Update `realmlist.address` in the `acore_auth` database.
 
 > [!NOTE]
+> MySQL runs with a 2 GB buffer pool and flushes its log about once a second, so a power cut or OS crash can lose the last second or so of progress.
+>
 > The database password is generated on first start into `etc/acore-db.pw` (mode 600). MySQL listens only inside the container; only ports 3724 and 8085 are published.
