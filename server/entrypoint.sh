@@ -9,6 +9,7 @@ MYSQL_OPTS=(--datadir=$V/mysql --socket=$SOCK --pid-file=/tmp/mysqld.pid
             --bind-address=127.0.0.1 --port=3306 --mysqlx=OFF
             --secure-file-priv=NULL --max_allowed_packet=128M
             --skip-log-bin --innodb-redo-log-capacity=1073741824
+            --innodb-buffer-pool-size=2G --innodb-flush-log-at-trx-commit=2
             --log-error=$V/logs/mysqld.log)
 PIDS=()
 log() { echo "[entrypoint] $*"; }
@@ -53,18 +54,23 @@ CREATE USER IF NOT EXISTS 'acore'@'127.0.0.1' IDENTIFIED BY '$PW';
 CREATE DATABASE IF NOT EXISTS acore_auth       DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE IF NOT EXISTS acore_characters DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE IF NOT EXISTS acore_world      DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS acore_playerbots DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 GRANT ALL ON acore_auth.*       TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 GRANT ALL ON acore_characters.* TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 GRANT ALL ON acore_world.*      TO 'acore'@'localhost', 'acore'@'127.0.0.1';
+GRANT ALL ON acore_playerbots.* TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 SQL
 fi
 PW=$(cat "$PWFILE")
 export AC_LOGIN_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_auth"
 export AC_WORLD_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_world"
 export AC_CHARACTER_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_characters"
+export AC_PLAYERBOTS_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_playerbots"
 
 # ---- configs (never overwrite edits) ---------------------------------------
 cp -rn $V/dist/etc/* $V/etc/
+# worldserver reads module configs from dist/etc/modules; link the editable copies there
+for f in $V/etc/modules/*.conf; do [[ ! -f $f ]] || ln -sfn "../../../etc/modules/${f##*/}" $V/dist/etc/modules/; done
 for c in authserver worldserver dbimport; do
     [[ -f $V/etc/$c.conf ]] || cp "$V/etc/$c.conf.dist" "$V/etc/$c.conf"
 done
