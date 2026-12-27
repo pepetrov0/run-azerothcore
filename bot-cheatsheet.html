@@ -9,7 +9,8 @@ section{break-inside:avoid;margin-bottom:20px}
 h2{font-size:1rem;margin:0 0 4px}
 table{border-collapse:collapse;width:100%}
 td{border-top:1px solid #8884;padding:3px 6px;vertical-align:top}
-code{white-space:nowrap;font-weight:600}
+code{font-weight:600}
+td:first-child{width:38%}
 p{margin:0 0 6px;opacity:.75}
 </style>
 <h1>Bot command cheatsheet</h1>
@@ -47,23 +48,196 @@ p{margin:0 0 6px;opacity:.75}
 <tr><td><code>&gt;pet &lt;mode&gt;</code></td><td>aggressive, defensive, passive, stance, attack, follow, stay</td></tr>
 <tr><td><code>&gt;attackers</code></td><td>List who is attacking it</td></tr>
 </table></section>
-<section><h2>Strategies</h2><p>Which names work depends on the class; &gt;help lists commands.</p><table>
-<tr><td><code>&gt;co ?</code></td><td>Show combat strategies</td></tr>
-<tr><td><code>&gt;nc ?</code></td><td>Show non-combat strategies</td></tr>
-<tr><td><code>&gt;co +&lt;name&gt;</code></td><td>Turn one on in combat</td></tr>
+<section><h2>Using strategies</h2><p>co changes what the bot does in combat, nc what it does out of combat. Names below are what goes after + or -. The bot&#x27;s spec picks sensible defaults.</p><table>
+<tr><td><code>&gt;co ?</code></td><td>Show the combat strategies that are on</td></tr>
+<tr><td><code>&gt;nc ?</code></td><td>Show the non-combat ones</td></tr>
+<tr><td><code>&gt;co +&lt;name&gt;</code></td><td>Turn one on</td></tr>
 <tr><td><code>&gt;co -&lt;name&gt;</code></td><td>Turn one off</td></tr>
 <tr><td><code>&gt;co ~&lt;name&gt;</code></td><td>Toggle</td></tr>
-<tr><td><code>&gt;nc +food,+loot</code></td><td>Several at once, comma separated</td></tr>
-<tr><td><code>&gt;co +passive</code></td><td>Stop fighting (-passive to resume)</td></tr>
-<tr><td><code>&gt;co +save mana</code></td><td>Conserve mana</td></tr>
-<tr><td><code>&gt;co +avoid aoe</code></td><td>Move out of ground effects</td></tr>
-<tr><td><code>&gt;co +threat</code></td><td>Hold back to avoid pulling aggro</td></tr>
-<tr><td><code>&gt;co +tank assist</code></td><td>Tank picks up loose mobs</td></tr>
-<tr><td><code>&gt;co +dps assist</code></td><td>DPS helps on your group&#x27;s target</td></tr>
-<tr><td><code>&gt;nc +loot</code></td><td>Loot corpses</td></tr>
-<tr><td><code>&gt;nc +gather</code></td><td>Gather nodes</td></tr>
-<tr><td><code>&gt;nc +food</code></td><td>Eat and drink between fights</td></tr>
-<tr><td><code>&gt;reset botAI</code></td><td>Restore default behaviour</td></tr>
+<tr><td><code>&gt;nc +food,+loot</code></td><td>Several at once</td></tr>
+<tr><td><code>&gt;reset botAI</code></td><td>Restore the defaults</td></tr>
+</table></section>
+<section><h2>Combat: targeting and threat</h2><table>
+<tr><td><code>dps assist</code></td><td>Attack the group&#x27;s current target. The usual setting for damage dealers.</td></tr>
+<tr><td><code>dps aoe</code></td><td>Pick targets for area damage instead of following one target.</td></tr>
+<tr><td><code>tank assist</code></td><td>Tank picks up mobs that are loose on the group. The usual setting for tanks.</td></tr>
+<tr><td><code>aggressive</code></td><td>Look for something to attack when it has no target.</td></tr>
+<tr><td><code>passive</code></td><td>Do nothing but move: follow, stay and chat shortcuts still work. Use it to hold a bot back.</td></tr>
+<tr><td><code>grind</code></td><td>Seek out and kill anything nearby.</td></tr>
+<tr><td><code>attack tagged</code></td><td>Also attack mobs already tagged by other players.</td></tr>
+<tr><td><code>threat</code></td><td>Damage dealers hold back near aggro: no actions against the target at 80% threat, no area attacks at 50%.</td></tr>
+<tr><td><code>focus</code></td><td>Single target only: no area damage and no debuffs spread to other attackers.</td></tr>
+<tr><td><code>wait for attack</code></td><td>Hold attacks at the start of a fight and keep a safe distance. Set the delay with &gt;wait for attack time &lt;seconds&gt;.</td></tr>
+<tr><td><code>mark rti</code></td><td>Put a raid mark on a target when none is set.</td></tr>
+<tr><td><code>pvp</code></td><td>Attack enemy players that come near.</td></tr>
+<tr><td><code>duel</code></td><td>Accept duels and fight the opponent.</td></tr>
+<tr><td><code>start duel</code></td><td>Initiate duels.</td></tr>
+</table></section>
+<section><h2>Combat: positioning</h2><table>
+<tr><td><code>close</code></td><td>Melee style: run into melee range.</td></tr>
+<tr><td><code>ranged</code></td><td>Ranged style: keep casting distance and back off when an enemy is too close.</td></tr>
+<tr><td><code>behind</code></td><td>Attack from behind the target.</td></tr>
+<tr><td><code>tank face</code></td><td>Tank turns the enemy away from the rest of the group.</td></tr>
+<tr><td><code>kite</code></td><td>Run away while holding aggro.</td></tr>
+<tr><td><code>runaway</code></td><td>Flee from enemies that get too close.</td></tr>
+<tr><td><code>avoid aoe</code></td><td>Step out of damaging ground effects.</td></tr>
+<tr><td><code>formation</code></td><td>Move into the &gt;formation you chose during combat.</td></tr>
+<tr><td><code>move from group</code></td><td>Get away from the group, for bomb-type debuffs.</td></tr>
+<tr><td><code>adds</code></td><td>Watch for extra mobs that might join, and pull back with the pet.</td></tr>
+<tr><td><code>pull</code></td><td>Open the fight with a pull (class dependent).</td></tr>
+<tr><td><code>pull back</code></td><td>After pulling, return to where the pull started.</td></tr>
+<tr><td><code>collision</code></td><td>Step aside when standing inside another unit.</td></tr>
+</table></section>
+<section><h2>Combat: resources and timing</h2><table>
+<tr><td><code>save mana</code></td><td>Healer skips wasteful or inefficient heals when mana is low and the target isn&#x27;t in danger.</td></tr>
+<tr><td><code>cast time</code></td><td>Avoid casts that are unlikely to finish before the target dies.</td></tr>
+<tr><td><code>potions</code></td><td>Use a healthstone when critical and a mana potion when mana is low.</td></tr>
+<tr><td><code>racials</code></td><td>Use racial abilities.</td></tr>
+<tr><td><code>boost</code></td><td>Use major cooldowns (class dependent).</td></tr>
+</table></section>
+<section><h2>Non-combat: movement</h2><table>
+<tr><td><code>follow</code></td><td>Follow you.</td></tr>
+<tr><td><code>stay</code></td><td>Hold the current spot.</td></tr>
+<tr><td><code>guard</code></td><td>Defend a set position.</td></tr>
+<tr><td><code>return</code></td><td>Go back to a set position after moving away.</td></tr>
+<tr><td><code>move random</code></td><td>Wander about.</td></tr>
+<tr><td><code>sit</code></td><td>Sit down when idle.</td></tr>
+<tr><td><code>mount</code></td><td>Mount and dismount as needed.</td></tr>
+<tr><td><code>explore</code></td><td>Explore the map.</td></tr>
+<tr><td><code>travel</code></td><td>Pick destinations and travel to them.</td></tr>
+<tr><td><code>rpg</code></td><td>Act like a player around NPCs: quests, vendors, repairs, emotes.</td></tr>
+<tr><td><code>new rpg</code></td><td>Newer version of rpg: quest, grind, gather, fly and camp on its own.</td></tr>
+</table></section>
+<section><h2>Non-combat: looting, food and quests</h2><table>
+<tr><td><code>loot</code></td><td>Loot corpses and objects.</td></tr>
+<tr><td><code>gather</code></td><td>Gather herbs, ore and skins.</td></tr>
+<tr><td><code>reveal</code></td><td>Point out gathering nodes nearby.</td></tr>
+<tr><td><code>food</code></td><td>Eat and drink when health or mana is low.</td></tr>
+<tr><td><code>quest</code></td><td>Talk to quest givers and turn quests in.</td></tr>
+<tr><td><code>accept all quests</code></td><td>Also accept every quest offered.</td></tr>
+<tr><td><code>maintenance</code></td><td>Housekeeping: cleans the quest log, uses recipes, disenchants, enchants and DESTROYS items. Be careful on altbots.</td></tr>
+<tr><td><code>use bobber</code></td><td>Click the fishing bobber.</td></tr>
+<tr><td><code>master fishing</code></td><td>Fish alongside you.</td></tr>
+<tr><td><code>worldbuff</code></td><td>Apply the configured world buffs.</td></tr>
+</table></section>
+<section><h2>Non-combat: social and group finder</h2><table>
+<tr><td><code>emote</code></td><td>Emotes, greetings and random suggestions.</td></tr>
+<tr><td><code>group</code></td><td>Invite nearby players and leave groups that drift apart.</td></tr>
+<tr><td><code>guild</code></td><td>Guild behaviour.</td></tr>
+<tr><td><code>lfg</code></td><td>Join and leave the dungeon finder.</td></tr>
+<tr><td><code>bg</code></td><td>Queue for battlegrounds.</td></tr>
+<tr><td><code>battleground</code></td><td>Play battleground objectives.</td></tr>
+<tr><td><code>arena</code></td><td>Arena tactics.</td></tr>
+</table></section>
+<section><h2>System strategies (leave these alone)</h2><p>Dungeon and raid tactics are added automatically when the bot enters the instance.</p><table>
+<tr><td><code>chat</code></td><td>Makes chat commands work.</td></tr>
+<tr><td><code>default</code></td><td>Invites, trades, taxis and other game events.</td></tr>
+<tr><td><code>dead</code></td><td>Release, find the corpse, accept resurrection.</td></tr>
+<tr><td><code>react</code></td><td>Wake up when the group is attacked.</td></tr>
+<tr><td><code>ready check</code></td><td>Answer ready checks.</td></tr>
+<tr><td><code>force rebuff</code></td><td>Carries out &gt;rebuff.</td></tr>
+<tr><td><code>focus heal targets</code></td><td>Set by &gt;focus heal.</td></tr>
+<tr><td><code>tell target</code></td><td>Say when the target changes.</td></tr>
+<tr><td><code>custom::&lt;name&gt;</code></td><td>Your own action lists.</td></tr>
+<tr><td><code>rtsc</code></td><td>Click-to-move control.</td></tr>
+<tr><td><code>map, map full</code></td><td>Internal map tracking.</td></tr>
+</table></section>
+<section><h2>Class: all classes</h2><table>
+<tr><td><code>nc</code></td><td>The class&#x27;s basic out-of-combat behaviour. Keep it on.</td></tr>
+<tr><td><code>cc</code></td><td>Crowd control the &gt;rti cc mark, where the class can.</td></tr>
+<tr><td><code>aoe</code></td><td>Use area abilities.</td></tr>
+<tr><td><code>cure</code></td><td>Remove curses, poisons, diseases or magic.</td></tr>
+<tr><td><code>buff</code></td><td>Keep class buffs up (druid, mage, priest).</td></tr>
+<tr><td><code>boost</code></td><td>Use major cooldowns.</td></tr>
+<tr><td><code>healer dps</code></td><td>Druid, paladin, priest, shaman: deal damage when nobody needs healing.</td></tr>
+</table></section>
+<section><h2>Death knight</h2><table>
+<tr><td><code>blood / tank</code></td><td>Blood tank rotation.</td></tr>
+<tr><td><code>frost</code></td><td>Frost damage.</td></tr>
+<tr><td><code>unholy</code></td><td>Unholy damage.</td></tr>
+<tr><td><code>frost aoe, unholy aoe</code></td><td>Area rotation for that tree.</td></tr>
+</table></section>
+<section><h2>Druid</h2><table>
+<tr><td><code>bear / tank</code></td><td>Bear tank.</td></tr>
+<tr><td><code>cat / dps</code></td><td>Feral damage.</td></tr>
+<tr><td><code>balance</code></td><td>Caster damage.</td></tr>
+<tr><td><code>resto / heal</code></td><td>Healer.</td></tr>
+<tr><td><code>offheal</code></td><td>Feral that also heals when someone is low, and uses Innervate.</td></tr>
+<tr><td><code>blanketing</code></td><td>Spread Rejuvenation and Wild Growth over the group ahead of damage.</td></tr>
+<tr><td><code>tranquility</code></td><td>Use Tranquility on heavy group damage.</td></tr>
+<tr><td><code>feral charge</code></td><td>Charge to targets out of melee.</td></tr>
+</table></section>
+<section><h2>Hunter</h2><table>
+<tr><td><code>bm, mm, surv</code></td><td>The three specs.</td></tr>
+<tr><td><code>pet</code></td><td>Call, feed, mend and revive the pet.</td></tr>
+<tr><td><code>trap weave</code></td><td>Step into melee to drop Immolation Trap.</td></tr>
+<tr><td><code>bdps</code></td><td>Aspect of the Dragonhawk.</td></tr>
+<tr><td><code>bspeed</code></td><td>Aspect of the Pack.</td></tr>
+<tr><td><code>rnature</code></td><td>Aspect of the Wild.</td></tr>
+<tr><td><code>cc</code></td><td>Scare Beast and Freezing Trap.</td></tr>
+</table></section>
+<section><h2>Mage</h2><table>
+<tr><td><code>arcane, fire, frost, frostfire</code></td><td>Damage rotation.</td></tr>
+<tr><td><code>firestarter</code></td><td>Fire: run in and Blast Wave packs.</td></tr>
+<tr><td><code>bdps</code></td><td>Molten Armor.</td></tr>
+<tr><td><code>bmana</code></td><td>Mage Armor.</td></tr>
+<tr><td><code>cc</code></td><td>Polymorph.</td></tr>
+</table></section>
+<section><h2>Paladin</h2><table>
+<tr><td><code>holy / heal</code></td><td>Healer.</td></tr>
+<tr><td><code>prot / tank</code></td><td>Tank.</td></tr>
+<tr><td><code>ret / dps</code></td><td>Damage.</td></tr>
+<tr><td><code>offheal</code></td><td>Ret that helps heal.</td></tr>
+<tr><td><code>bthreat</code></td><td>Righteous Fury.</td></tr>
+<tr><td><code>barmor</code></td><td>Devotion Aura.</td></tr>
+<tr><td><code>baoe</code></td><td>Retribution Aura.</td></tr>
+<tr><td><code>bcast</code></td><td>Concentration Aura.</td></tr>
+<tr><td><code>rshadow, rfrost, rfire</code></td><td>Resistance auras.</td></tr>
+<tr><td><code>bspeed</code></td><td>Crusader Aura for travel.</td></tr>
+<tr><td><code>bkings, bmight, bwisdom, bsanc</code></td><td>Which blessing to give.</td></tr>
+<tr><td><code>cc</code></td><td>Turn Undead.</td></tr>
+</table></section>
+<section><h2>Priest</h2><table>
+<tr><td><code>disc / heal</code></td><td>Discipline healer.</td></tr>
+<tr><td><code>holy heal / holy</code></td><td>Holy healer.</td></tr>
+<tr><td><code>holy dps</code></td><td>Smite damage.</td></tr>
+<tr><td><code>shadow / dps</code></td><td>Shadow damage.</td></tr>
+<tr><td><code>shadow aoe / aoe</code></td><td>Shadow area damage.</td></tr>
+<tr><td><code>shadow debuff / dps debuff</code></td><td>Keep shadow damage-over-time effects up.</td></tr>
+<tr><td><code>rshadow</code></td><td>Shadow Protection.</td></tr>
+<tr><td><code>cc</code></td><td>Shackle Undead.</td></tr>
+</table></section>
+<section><h2>Rogue</h2><table>
+<tr><td><code>combat, assassin, subtlety</code></td><td>The three specs.</td></tr>
+<tr><td><code>stealth</code></td><td>Enter stealth.</td></tr>
+<tr><td><code>stealthed</code></td><td>What to do while stealthed: openers.</td></tr>
+<tr><td><code>cc</code></td><td>Sap.</td></tr>
+</table></section>
+<section><h2>Shaman</h2><table>
+<tr><td><code>ele / caster</code></td><td>Elemental.</td></tr>
+<tr><td><code>enh / melee / dps</code></td><td>Enhancement.</td></tr>
+<tr><td><code>resto / heal</code></td><td>Healer.</td></tr>
+<tr><td><code>offheal</code></td><td>Helps heal.</td></tr>
+<tr><td><code>strength of earth, stoneskin, tremor, earthbind</code></td><td>Earth totem choice.</td></tr>
+<tr><td><code>searing, magma, flametongue, wrath, frost resistance</code></td><td>Fire totem choice (wrath = Totem of Wrath).</td></tr>
+<tr><td><code>healing stream, mana spring, cleansing, fire resistance</code></td><td>Water totem choice.</td></tr>
+<tr><td><code>wrath of air, windfury, nature resistance, grounding</code></td><td>Air totem choice.</td></tr>
+</table></section>
+<section><h2>Warlock</h2><table>
+<tr><td><code>affli, demo, destro</code></td><td>The three specs.</td></tr>
+<tr><td><code>tank</code></td><td>Warlock tank.</td></tr>
+<tr><td><code>meta melee</code></td><td>Metamorphosis melee area damage.</td></tr>
+<tr><td><code>pet</code></td><td>Pet handling.</td></tr>
+<tr><td><code>imp, voidwalker, succubus, felhunter, felguard</code></td><td>Which demon to summon.</td></tr>
+<tr><td><code>ss self, ss master, ss tank, ss healer</code></td><td>Who gets the Soulstone.</td></tr>
+<tr><td><code>curse of agony, curse of elements, curse of doom, curse of exhaustion, curse of tongues, curse of weakness</code></td><td>Which curse to use.</td></tr>
+<tr><td><code>firestone, spellstone</code></td><td>Which weapon stone to use.</td></tr>
+<tr><td><code>cc</code></td><td>Fear and Banish.</td></tr>
+</table></section>
+<section><h2>Warrior</h2><table>
+<tr><td><code>arms, fury</code></td><td>Damage.</td></tr>
+<tr><td><code>prot / tank</code></td><td>Tank.</td></tr>
+<tr><td><code>aoe</code></td><td>Area attacks.</td></tr>
 </table></section>
 <section><h2>Spec and upkeep</h2><table>
 <tr><td><code>&gt;talents spec list</code></td><td>List premade specs</td></tr>
