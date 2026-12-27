@@ -51,6 +51,9 @@ COMMANDS
   start     Start the server container in the background (mysqld, dbimport, authserver, worldserver).
             First start initialises MySQL, creates the acore user and databases, and copies default
             configs into \$VOL/etc. Restarts automatically unless stopped with '$0 stop'.
+            Replaces an existing 'azeroth' container, giving it up to 90s to save.
+  start-and-log
+            start, then follow the output like logs.
   stop      Gracefully stop and remove the server container (waits up to 90s so worldserver can save).
   logs      Follow the container output (Ctrl-C to quit; the server keeps running).
   console   Attach to the worldserver console, e.g. to create accounts:
@@ -111,8 +114,9 @@ case "${1:-}" in
   fetch)  $RUN -e AC_REPO -e AC_BRANCH -e AC_CLIENT_URL azeroth-fetch ;;
   build)  $RUN --cpus 4 -e JOBS -e CTYPE azeroth-build ;;
   start)  mkdir -p "$VOL/logs"
-          podman run -dit --name azeroth --restart unless-stopped --userns=keep-id -v "$VOL:/vol" \
+          podman run -dit --replace --stop-timeout 90 --name azeroth --restart unless-stopped --userns=keep-id -v "$VOL:/vol" \
               --network pasta:-T,11434 -p 3724:3724 -p 8085:8085 azeroth-server ;;
+  start-and-log) "$0" start && "$0" logs ;;
   stop)   podman stop -t 90 azeroth && podman rm azeroth ;;   # long timeout: worldserver saves on exit
   logs)   podman logs -f azeroth ;;
   console) echo "worldserver console; detach with Ctrl-P Ctrl-Q"; podman attach azeroth ;;
