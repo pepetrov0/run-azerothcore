@@ -1,0 +1,127 @@
+<!doctype html>
+<html lang="en"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Bot command cheatsheet</title>
+<style>
+:root{color-scheme:light dark}
+body{font:14px/1.4 system-ui,sans-serif;margin:24px}
+main{columns:26rem;column-gap:24px}
+section{break-inside:avoid;margin-bottom:20px}
+h2{font-size:1rem;margin:0 0 4px}
+table{border-collapse:collapse;width:100%}
+td{border-top:1px solid #8884;padding:3px 6px;vertical-align:top}
+code{white-space:nowrap;font-weight:600}
+p{margin:0 0 6px;opacity:.75}
+</style>
+<h1>Bot command cheatsheet</h1>
+<p>Commands starting with <code>&gt;</code> are chat commands: whisper one bot, or say it in party chat for all of them.</p>
+<main>
+<section><h2>Manage bots</h2><p>Server commands start with a dot and go in the normal chat box.</p><table>
+<tr><td><code>.playerbots bot add &lt;Name&gt;</code></td><td>Log in your alt or a guild character as a bot</td></tr>
+<tr><td><code>.playerbots bot remove &lt;Name&gt;</code></td><td>Log it out</td></tr>
+<tr><td><code>.playerbots bot addclass &lt;class&gt;</code></td><td>Get a classbot: warrior, paladin, hunter, rogue, priest, shaman, mage, warlock, druid, dk</td></tr>
+<tr><td><code>.playerbots bot list</code></td><td>List your bots</td></tr>
+<tr><td><code>/invite &lt;Name&gt;</code></td><td>Group with a bot</td></tr>
+<tr><td><code>&gt;leave</code></td><td>Bot leaves the group</td></tr>
+<tr><td><code>&gt;give leader</code></td><td>Bot hands you group lead</td></tr>
+</table></section>
+<section><h2>Movement</h2><table>
+<tr><td><code>&gt;follow</code></td><td>Follow you</td></tr>
+<tr><td><code>&gt;stay</code></td><td>Hold position</td></tr>
+<tr><td><code>&gt;flee</code></td><td>Flee to you</td></tr>
+<tr><td><code>&gt;runaway</code></td><td>Run away from danger</td></tr>
+<tr><td><code>&gt;summon</code></td><td>Summon the bot to you</td></tr>
+<tr><td><code>&gt;formation &lt;name&gt;</code></td><td>chaos, near, queue, circle, line, shield, arrow, melee, far (formation ? shows current)</td></tr>
+<tr><td><code>&gt;disperse set &lt;yards&gt;</code></td><td>Spread out; &gt;disperse disable to stop</td></tr>
+</table></section>
+<section><h2>Combat</h2><table>
+<tr><td><code>&gt;attack</code></td><td>Attack your target</td></tr>
+<tr><td><code>&gt;tank attack</code></td><td>Tanks attack your target</td></tr>
+<tr><td><code>&gt;pull</code></td><td>Pull your target</td></tr>
+<tr><td><code>&gt;pull rti</code></td><td>Pull the raid-marked target</td></tr>
+<tr><td><code>&gt;max dps</code></td><td>Go all out on damage</td></tr>
+<tr><td><code>&gt;focus heal +&lt;Name&gt;</code></td><td>Healer prioritises that player (-Name removes, ? lists)</td></tr>
+<tr><td><code>&gt;rti &lt;icon&gt;</code></td><td>Set the mark to attack, e.g. skull</td></tr>
+<tr><td><code>&gt;rti cc &lt;icon&gt;</code></td><td>Set the mark to crowd control, e.g. moon</td></tr>
+<tr><td><code>&gt;cast &lt;spell&gt;</code></td><td>Cast a spell</td></tr>
+<tr><td><code>&gt;rebuff</code></td><td>Reapply buffs</td></tr>
+<tr><td><code>&gt;pet &lt;mode&gt;</code></td><td>aggressive, defensive, passive, stance, attack, follow, stay</td></tr>
+<tr><td><code>&gt;attackers</code></td><td>List who is attacking it</td></tr>
+</table></section>
+<section><h2>Strategies</h2><p>Which names work depends on the class; &gt;help lists commands.</p><table>
+<tr><td><code>&gt;co ?</code></td><td>Show combat strategies</td></tr>
+<tr><td><code>&gt;nc ?</code></td><td>Show non-combat strategies</td></tr>
+<tr><td><code>&gt;co +&lt;name&gt;</code></td><td>Turn one on in combat</td></tr>
+<tr><td><code>&gt;co -&lt;name&gt;</code></td><td>Turn one off</td></tr>
+<tr><td><code>&gt;co ~&lt;name&gt;</code></td><td>Toggle</td></tr>
+<tr><td><code>&gt;nc +food,+loot</code></td><td>Several at once, comma separated</td></tr>
+<tr><td><code>&gt;co +passive</code></td><td>Stop fighting (-passive to resume)</td></tr>
+<tr><td><code>&gt;co +save mana</code></td><td>Conserve mana</td></tr>
+<tr><td><code>&gt;co +avoid aoe</code></td><td>Move out of ground effects</td></tr>
+<tr><td><code>&gt;co +threat</code></td><td>Hold back to avoid pulling aggro</td></tr>
+<tr><td><code>&gt;co +tank assist</code></td><td>Tank picks up loose mobs</td></tr>
+<tr><td><code>&gt;co +dps assist</code></td><td>DPS helps on your group&#x27;s target</td></tr>
+<tr><td><code>&gt;nc +loot</code></td><td>Loot corpses</td></tr>
+<tr><td><code>&gt;nc +gather</code></td><td>Gather nodes</td></tr>
+<tr><td><code>&gt;nc +food</code></td><td>Eat and drink between fights</td></tr>
+<tr><td><code>&gt;reset botAI</code></td><td>Restore default behaviour</td></tr>
+</table></section>
+<section><h2>Spec and upkeep</h2><table>
+<tr><td><code>&gt;talents spec list</code></td><td>List premade specs</td></tr>
+<tr><td><code>&gt;talents spec &lt;name&gt;</code></td><td>Apply one (overwrites talents)</td></tr>
+<tr><td><code>&gt;talents switch 1 / 2</code></td><td>Change dual spec</td></tr>
+<tr><td><code>&gt;maintenance</code></td><td>Top up spells, glyphs, consumables, mounts and more</td></tr>
+<tr><td><code>&gt;trainer</code></td><td>Show what your targeted trainer offers</td></tr>
+<tr><td><code>&gt;trainer learn</code></td><td>Learn from it</td></tr>
+<tr><td><code>&gt;autogear</code></td><td>Gear up to epic, by the bot&#x27;s level. Classbots only</td></tr>
+<tr><td><code>&gt;autogear match</code></td><td>Gear to your average item level. Classbots only</td></tr>
+<tr><td><code>.playerbots bot init=auto &lt;Name&gt;</code></td><td>Classbots only: your level, gear near your gear score</td></tr>
+<tr><td><code>.playerbots bot init=epic &lt;Name&gt;</code></td><td>Classbots only: your level, epic gear</td></tr>
+</table></section>
+<section><h2>Items</h2><p>Shift-click an item to put its link in place of [item].</p><table>
+<tr><td><code>&gt;inv</code></td><td>Count items</td></tr>
+<tr><td><code>&gt;e [item]</code></td><td>Equip</td></tr>
+<tr><td><code>&gt;ue [item]</code></td><td>Unequip</td></tr>
+<tr><td><code>&gt;u [item]</code></td><td>Use</td></tr>
+<tr><td><code>&gt;t [item]</code></td><td>Trade you an item (open trade first)</td></tr>
+<tr><td><code>&gt;s gray</code></td><td>Sell grays at a vendor (also s vendor, s *)</td></tr>
+<tr><td><code>&gt;b [item]</code></td><td>Buy from a vendor</td></tr>
+<tr><td><code>&gt;repair</code></td><td>Repair at a vendor</td></tr>
+<tr><td><code>&gt;destroy [item]</code></td><td>Destroy an item</td></tr>
+<tr><td><code>&gt;bank [item]</code></td><td>Deposit at a banker</td></tr>
+<tr><td><code>&gt;gb [item]</code></td><td>Deposit in guild bank</td></tr>
+<tr><td><code>&gt;ll &lt;mode&gt;</code></td><td>Loot mode: normal, gray, disenchant, all</td></tr>
+</table></section>
+<section><h2>Quests and travel</h2><table>
+<tr><td><code>&gt;quests</code></td><td>Quest summary</td></tr>
+<tr><td><code>&gt;accept *</code></td><td>Accept all quests from nearby givers</td></tr>
+<tr><td><code>&gt;talk</code></td><td>Talk to your targeted NPC / turn in</td></tr>
+<tr><td><code>&gt;r [item]</code></td><td>Choose a quest reward</td></tr>
+<tr><td><code>&gt;drop [quest]</code></td><td>Abandon a quest</td></tr>
+<tr><td><code>&gt;taxi</code></td><td>Use the flight master</td></tr>
+<tr><td><code>&gt;home</code></td><td>Set hearthstone at an innkeeper</td></tr>
+<tr><td><code>&gt;release</code></td><td>Release spirit</td></tr>
+<tr><td><code>&gt;revive</code></td><td>Revive at the spirit healer</td></tr>
+<tr><td><code>&gt;stats</code></td><td>Gold, bags, durability, XP</td></tr>
+<tr><td><code>&gt;who</code></td><td>Who and where it is</td></tr>
+</table></section>
+<section><h2>Target only some bots (party chat)</h2><table>
+<tr><td><code>&gt;@tank attack</code></td><td>Tanks only</td></tr>
+<tr><td><code>&gt;@heal follow</code></td><td>Healers only</td></tr>
+<tr><td><code>&gt;@dps stay</code></td><td>DPS only</td></tr>
+<tr><td><code>&gt;@ranged stay</code></td><td>Ranged only</td></tr>
+<tr><td><code>&gt;@melee follow</code></td><td>Melee only</td></tr>
+<tr><td><code>&gt;@priest rebuff</code></td><td>One class</td></tr>
+<tr><td><code>&gt;@skull attack</code></td><td>Bot marked with skull, or bots targeting it</td></tr>
+<tr><td><code>&gt;follow\\&gt;nc +food</code></td><td>Chain two commands with \\, each with its own &gt;</td></tr>
+</table></section>
+<section><h2>Dungeon clear (inside a dungeon, with a bot tank)</h2><table>
+<tr><td><code>&gt;dc on</code></td><td>Start</td></tr>
+<tr><td><code>&gt;dc off</code></td><td>Stop</td></tr>
+<tr><td><code>&gt;dc pause</code></td><td>Pause</td></tr>
+<tr><td><code>&gt;dc skip</code></td><td>Skip the current boss</td></tr>
+<tr><td><code>&gt;dc pull</code></td><td>Pull mode</td></tr>
+<tr><td><code>&gt;dc status</code></td><td>Progress</td></tr>
+<tr><td><code>&gt;dc bosses</code></td><td>List bosses</td></tr>
+<tr><td><code>.dc go &lt;boss&gt;</code></td><td>Head to a named boss (dot form only)</td></tr>
+</table></section>
+</main></html>
