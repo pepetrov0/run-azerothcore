@@ -73,7 +73,7 @@ The server creates the `acore_playerbots` database on first start. Switching an 
 
 **Module settings:** copy a module's `conf/*.conf.dist` to `$AZEROTH_VOL/etc/modules/*.conf` and edit it there. The server links those files to where `worldserver` reads them.
 
-**Local Ollama:** the container reaches the host's port `11434` as its own. Set `OllamaChat.Url = http://127.0.0.1:11434/api/generate` (not `localhost`, which resolves to IPv6 first).
+**Bot chat with Ollama Cloud:** in `mod_ollama_chat.conf` set `OllamaChat.Url = https://ollama.com/api/generate`, `OllamaChat.Model = deepseek-v4.1-flash` and `OllamaChat.ApiKey`. The API is metered, so also set `OllamaChat.EnableRandomChatter = 0` and a low `OllamaChat.MaxConcurrentQueries`. In `playerbots.conf`, set `Playerbots.EnableBroadcasts`, `RandomBotTalk`, `RandomBotEmote`, `RandomBotSuggestDungeons`, `EnableGreet` and `RandomBotSayWithoutMaster` to `0` so Playerbots does not talk over the module.
 
 ## Commands
 
