@@ -265,6 +265,31 @@ p{margin:0 0 6px;opacity:.75}
 <tr><td><code>&gt;gb [item]</code></td><td>Deposit in guild bank</td></tr>
 <tr><td><code>&gt;ll &lt;mode&gt;</code></td><td>Loot mode: normal, gray, disenchant, all</td></tr>
 </table></section>
+<section><h2>Professions: learning</h2><p>Altbots and classbots don&#x27;t get professions on their own, and &gt;maintenance doesn&#x27;t pick them. If &gt;trainer learn won&#x27;t teach a new one, log in on the character and learn it there.</p><table>
+<tr><td><code>&gt;trainer</code></td><td>Target a profession trainer yourself, then list what it teaches the bot</td></tr>
+<tr><td><code>&gt;trainer learn</code></td><td>Learn from that trainer, including new ranks and recipes. The bot pays</td></tr>
+<tr><td><code>&gt;craft</code></td><td>List the bot&#x27;s crafting professions and skill levels</td></tr>
+<tr><td><code>&gt;spells &lt;profession&gt;</code></td><td>List its recipes, e.g. &gt;spells tailoring</td></tr>
+<tr><td><code>&gt;spells &lt;profession&gt;+</code></td><td>Only what it has the materials to make now</td></tr>
+</table></section>
+<section><h2>Professions: crafting and services</h2><table>
+<tr><td><code>&gt;cast &lt;recipe&gt;</code></td><td>Craft it from the bot&#x27;s own materials</td></tr>
+<tr><td><code>&gt;cast &lt;recipe&gt; 5</code></td><td>Craft it several times</td></tr>
+<tr><td><code>&gt;craft [item]</code></td><td>Craft for you: the bot names the materials and a fee, then you trade them over</td></tr>
+<tr><td><code>&gt;craft ?</code></td><td>Show the current order</td></tr>
+<tr><td><code>&gt;craft reset</code></td><td>Cancel it</td></tr>
+<tr><td><code>&gt;cast &lt;enchant&gt;</code></td><td>Enchant your item: open a trade and put it in the &#x27;Will not be traded&#x27; slot first</td></tr>
+<tr><td><code>&gt;cast disenchant [item]</code></td><td>Disenchant an item in its bags</td></tr>
+<tr><td><code>&gt;unlock items</code></td><td>Rogue: pick locks on its own lockboxes</td></tr>
+<tr><td><code>&gt;unlock traded item</code></td><td>Rogue: unlock your lockbox from the &#x27;Will not be traded&#x27; slot</td></tr>
+<tr><td><code>&gt;open items</code></td><td>Open containers in its bags</td></tr>
+</table></section>
+<section><h2>Professions: gathering</h2><table>
+<tr><td><code>&gt;nc +gather</code></td><td>Gather herbs, ore and skins (needs the profession)</td></tr>
+<tr><td><code>&gt;nc +reveal</code></td><td>Point out nearby nodes</td></tr>
+<tr><td><code>&gt;ll disenchant</code></td><td>Loot mode that also takes items to disenchant</td></tr>
+<tr><td><code>&gt;nc +master fishing</code></td><td>Fish alongside you</td></tr>
+</table></section>
 <section><h2>Quests and travel</h2><table>
 <tr><td><code>&gt;quests</code></td><td>Quest summary</td></tr>
 <tr><td><code>&gt;accept *</code></td><td>Accept all quests from nearby givers</td></tr>
