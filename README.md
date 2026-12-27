@@ -51,29 +51,16 @@ Detach with `Ctrl-P Ctrl-Q`.
 
 Point your 3.3.5a client's `realmlist.wtf` at the host running the server. The auth server listens on port `3724` and the world server on `8085`.
 
-## Playerbot fork and modules
+## Forks and modules
 
-[mod-playerbots](https://github.com/mod-playerbots/mod-playerbots) needs its own core fork. Point `.env` at it, fetch, then clone the modules before building:
+To build a fork, set `AC_REPO` and `AC_BRANCH` in `.env`. [mod-playerbots](https://github.com/mod-playerbots/mod-playerbots), for example, needs its own:
 
 ```sh
-# .env
 AC_REPO=https://github.com/mod-playerbots/azerothcore-wotlk.git
 AC_BRANCH=Playerbot
 ```
 
-```sh
-./azeroth fetch
-cd data/src/modules   # or $AZEROTH_VOL/src/modules
-git clone https://github.com/mod-playerbots/mod-playerbots.git
-git clone https://github.com/NathanHandley/mod-ah-bot-plus.git      # optional: auction house bot
-git clone https://github.com/DustinHendrickson/mod-ollama-chat.git  # optional: LLM bot chat
-```
-
-The server creates the `acore_playerbots` database on first start. Switching an existing volume from upstream AzerothCore is untested; start with an empty `mysql/`.
-
-**Module settings:** copy a module's `conf/*.conf.dist` to `$AZEROTH_VOL/etc/modules/*.conf` and edit it there. The server links those files to where `worldserver` reads them.
-
-**Bot chat with Ollama Cloud:** in `mod_ollama_chat.conf` set `OllamaChat.Url = https://ollama.com/api/generate`, `OllamaChat.Model = deepseek-v4.1-flash` and `OllamaChat.ApiKey`. The API is metered, so also set `OllamaChat.EnableRandomChatter = 0` and a low `OllamaChat.MaxConcurrentQueries`. In `playerbots.conf`, set `Playerbots.EnableBroadcasts`, `RandomBotTalk`, `RandomBotEmote`, `RandomBotSuggestDungeons`, `EnableGreet` and `RandomBotSayWithoutMaster` to `0` so Playerbots does not talk over the module.
+Clone modules into `$AZEROTH_VOL/src/modules/` after `fetch`, then run `./azeroth build`. `fetch` and `update` do not update them. Module configs go in `$AZEROTH_VOL/etc/modules/`.
 
 ## Commands
 
@@ -128,8 +115,6 @@ Server settings are in `$AZEROTH_VOL/etc/*.conf`. Defaults are copied there on f
 | `logs/` | start | Server, auth and MySQL logs |
 
 ## Operations
-
-**Modules:** place them in `$AZEROTH_VOL/src/modules/` and run `./azeroth build`. `fetch` and `update` do not update modules; `git pull` each one.
 
 **Client data updates:** `fetch` sends a HEAD request to the release URL and compares its size/ETag with `client/.source`; when upstream publishes a new release it re-downloads automatically. Delete `client/.source` to force a fresh download.
 
