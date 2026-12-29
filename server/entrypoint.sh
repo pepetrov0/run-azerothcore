@@ -69,6 +69,8 @@ export AC_WORLD_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_world"
 export AC_CHARACTER_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_characters"
 export AC_PLAYERBOTS_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_playerbots"
 export AC_SMALLTALK_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_smalltalk"
+# mod-smalltalk's dashboard API (up while Smalltalk.Trace = 1); the azeroth script publishes it to the host's loopback only
+export AC_SMALLTALK_API_ADDRESS=0.0.0.0
 
 # ---- configs (never overwrite edits) ---------------------------------------
 cp -rn $V/dist/etc/* $V/etc/
