@@ -73,7 +73,7 @@ Run `./azeroth help` for the full reference.
 | `build` | Incremental compile and install (4 CPUs / 4 jobs). |
 | `start` | Start the server in the background, replacing any existing server container; restarts unless stopped. |
 | `start-and-log` | `start`, then `logs`. |
-| `stop` | Gracefully stop the server (waits up to 90 s for saves). |
+| `stop` | Gracefully stop the server (waits up to 5 minutes for saves). |
 | `logs` | Follow the container output. |
 | `console` | Attach to the worldserver console. |
 | `update` | `fetch` + `build`, then restart. The server stops only after the build succeeds. |
