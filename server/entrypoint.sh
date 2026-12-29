@@ -55,10 +55,12 @@ CREATE DATABASE IF NOT EXISTS acore_auth       DEFAULT CHARSET utf8mb4 COLLATE u
 CREATE DATABASE IF NOT EXISTS acore_characters DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE IF NOT EXISTS acore_world      DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 CREATE DATABASE IF NOT EXISTS acore_playerbots DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
+CREATE DATABASE IF NOT EXISTS acore_smalltalk  DEFAULT CHARSET utf8mb4 COLLATE utf8mb4_general_ci;
 GRANT ALL ON acore_auth.*       TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 GRANT ALL ON acore_characters.* TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 GRANT ALL ON acore_world.*      TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 GRANT ALL ON acore_playerbots.* TO 'acore'@'localhost', 'acore'@'127.0.0.1';
+GRANT ALL ON acore_smalltalk.*  TO 'acore'@'localhost', 'acore'@'127.0.0.1';
 SQL
 fi
 PW=$(cat "$PWFILE")
@@ -66,6 +68,7 @@ export AC_LOGIN_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_auth"
 export AC_WORLD_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_world"
 export AC_CHARACTER_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_characters"
 export AC_PLAYERBOTS_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_playerbots"
+export AC_SMALLTALK_DATABASE_INFO="127.0.0.1;3306;acore;$PW;acore_smalltalk"
 
 # ---- configs (never overwrite edits) ---------------------------------------
 cp -rn $V/dist/etc/* $V/etc/
