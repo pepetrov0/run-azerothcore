@@ -115,14 +115,14 @@ case "${1:-}" in
   build)  $RUN --cpus 4 -e JOBS -e CTYPE azeroth-build ;;
   start)  mkdir -p "$VOL/logs"
           podman run -dit --replace --stop-timeout 300 --name azeroth --restart unless-stopped --userns=keep-id --tz=local -v "$VOL:/vol" \
-              --network pasta:-T,11434 -p 3724:3724 -p 8085:8085 -p 127.0.0.1:6481:6481 azeroth-server ;;
+              --network pasta:-T,11434 -p 3724:3724 -p 8085:8085 azeroth-server ;;
   start-and-log) "$0" start && "$0" logs ;;
   stop)   podman stop -t 300 azeroth && podman rm azeroth ;;   # long timeout: worldserver saves on exit
   logs)   podman logs -f azeroth ;;
   console) echo "worldserver console; detach with Ctrl-P Ctrl-Q"; podman attach azeroth ;;
   update) "$0" fetch && "$0" build && { "$0" stop || true; } && "$0" start ;;
   aio)    podman run -dit --stop-timeout 300 --name azeroth --restart unless-stopped --userns=keep-id --tz=local -v "$VOL:/vol" \
-              --network pasta:-T,11434 -p 3724:3724 -p 8085:8085 -p 127.0.0.1:6481:6481 \
+              --network pasta:-T,11434 -p 3724:3724 -p 8085:8085 \
               -e AC_REPO -e AC_BRANCH -e AC_CLIENT_URL -e JOBS -e CTYPE -e FORCE_BUILD -e AC_PULL azeroth-aio ;;
   *) usage >&2; exit 1 ;;
 esac
