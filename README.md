@@ -126,4 +126,4 @@ Server settings are in `$AZEROTH_VOL/etc/*.conf`. Defaults are copied there on f
 > [!NOTE]
 > MySQL runs with a 2 GB buffer pool and flushes its log about once a second, so a power cut or OS crash can lose the last second or so of progress.
 >
-> The database password is generated on first start into `etc/acore-db.pw` (mode 600). MySQL listens only inside the container; only ports 3724 and 8085 are published.
+> The database password is generated on first start into `etc/acore-db.pw` (mode 600). MySQL listens only inside the container; only ports 3724 and 8085 are published, plus 6481 on the host's loopback for the mod-smalltalk debug API.
